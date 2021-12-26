@@ -74,7 +74,7 @@ match <Expr> with <Arms>
 2) Match Arms: this change simplifies the parser.
 
 ```scala
-Toy
+// Toy
 Arms ',' Arm | Arm
 
 // Scala
