@@ -80,3 +80,18 @@ Arms ',' Arm | Arm
 // Scala
 Arms Arm | Arm
 ```
+
+3) Semicolon separating class features (i.e. methods and expressions)
+```scala
+// Toy
+class Foo() {
+ { null } ;
+ { null } 
+}
+
+// Scala
+class Foo() {
+ { null }
+ { null } 
+}
+```
