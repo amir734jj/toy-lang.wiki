@@ -103,5 +103,5 @@ class Foo() { }
 ```scala
 // Equivalent
 class Foo()
-class Foo extends Any()
+class Foo() extends Any()
 ```
