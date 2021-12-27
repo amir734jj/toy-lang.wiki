@@ -68,24 +68,40 @@ class Driver() extends Foo() {
 * Match arms should narrow down that type and not broaden it
 ```scala
 // Good
-class Foo(foo: Bar) {
-  match foo with {
-      case x: String => "hello world!",
-      case y: String => "hello world!",
+class Foo() extends IO {
+  match this with {
+      case x: Foo => x,
+      case y: IO => y,
       case null => null
   }
 }
 
 // Bad
-class Foo(foo: Bar) {
-  match "" with {
-      case x: String => "hello world!",
-      case x: String => "hello world!",
+class Foo() extends IO {
+  match this with {
+      case x: IO => x,
+      case y: Foo => y,
       case null => null
   }
 }
 ```
 
 * No duplicate class name
+```scala
+// Good
+class Foo() { }
+class Bar() { }
+
+// Bad
+class Foo() { }
+class Foo() { }
+```
+
 * `Any` is the root type
 * If a class does not extend any other class, then it is implicitly extending `Any`
+
+```scala
+// Equivalent
+class Foo()
+class Foo extends Any()
+```
