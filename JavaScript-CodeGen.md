@@ -13,7 +13,7 @@ class Driver() extends IO() {
   else
     fibonacci(n - 1) + fibonacci(n - 2);
 
-  def assertEquals(expected: Any, actual: Any, msg: String): Unit = if (expected != actual)
+  def assertEquals(expected: Any, actual: Any, msg: String): IO = if (expected != actual)
     out(
       "["
         .concat(msg)
