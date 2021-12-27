@@ -6,7 +6,7 @@ Given this Toy Fibonacci code:
 /**
  * This is an example of multiline comment
  */
-class Foo() extends IO() {
+class Driver() extends IO() {
   // This is an example of single line comment
   def fibonacci(n: Int): Int = if (n <= 1)
     n
@@ -40,7 +40,7 @@ class Driver() extends IO() {
 It generates:
 
 ```js
-class Foo extends IO {
+class Driver extends IO {
   constructor() {
     super();
     (() => {
